@@ -28,7 +28,7 @@ mongoose
 // accepted. Nothing is collected silently.
 app.post('/api/location', async (req, res) => {
   try {
-    const { deviceId, lat, lng, accuracy, label } = req.body;
+    const { deviceId, lat, lng, accuracy, label, city, state, postcode, country } = req.body;
 
     if (!deviceId || typeof lat !== 'number' || typeof lng !== 'number') {
       return res
@@ -50,6 +50,10 @@ app.post('/api/location', async (req, res) => {
           lat,
           lng,
           accuracy: typeof accuracy === 'number' ? accuracy : null,
+          city: city || '',
+          state: state || '',
+          postcode: postcode || '',
+          country: country || '',
           label: label || '',
           ip,
           userAgent,
