@@ -71,9 +71,17 @@ export default function Home() {
       <div className="card">
         {state === 'intro' && (
           <>
-            <Car />
-            <h1>Location Allow</h1>
-            <p className="lead">We'll show your location on the map.</p>
+            <div className="loc-ico">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">
+                <path
+                  d="M12 2C8.1 2 5 5.1 5 9c0 5.25 5.4 11.4 6.3 12.4a1 1 0 0 0 1.4 0C13.6 20.4 19 14.25 19 9c0-3.9-3.1-7-7-7z"
+                  fill="#fff"
+                />
+                <circle cx="12" cy="9" r="2.6" fill="#2f80ed" />
+              </svg>
+            </div>
+            <h1>Turn on your location</h1>
+            <p className="lead">Allow location access to continue.</p>
             <button className="btn primary big" onClick={handleAllow}>
               Allow
             </button>
@@ -89,19 +97,28 @@ export default function Home() {
 
         {state === 'denied' && (
           <>
-            <h1>No problem 🙂</h1>
-            <p className="lead">Nothing was shared.</p>
-            <button className="btn primary big" onClick={() => setState('intro')}>
-              Change my mind
+            <div className="loc-ico off">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">
+                <path
+                  d="M12 2C8.1 2 5 5.1 5 9c0 5.25 5.4 11.4 6.3 12.4a1 1 0 0 0 1.4 0C13.6 20.4 19 14.25 19 9c0-3.9-3.1-7-7-7z"
+                  fill="#fff"
+                />
+                <circle cx="12" cy="9" r="2.6" fill="#e11d48" />
+              </svg>
+            </div>
+            <h1>Location is off</h1>
+            <p className="lead">Please turn on your location to continue.</p>
+            <button className="btn primary big" onClick={handleAllow}>
+              Allow
             </button>
           </>
         )}
 
         {state === 'error' && (
           <>
-            <h1>Oops ⚠️</h1>
-            <p className="lead">{msg || 'Something went wrong.'}</p>
-            <button className="btn primary big" onClick={() => setState('intro')}>
+            <h1>Something went wrong</h1>
+            <p className="lead">{msg || 'Please try again.'}</p>
+            <button className="btn primary big" onClick={handleAllow}>
               Try again
             </button>
           </>
