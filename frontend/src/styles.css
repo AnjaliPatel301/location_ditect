@@ -79,8 +79,20 @@ code { background: #eef1f6; padding: 2px 7px; border-radius: 6px; font-size: 0.9
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* done state — minimal */
-.done-mark { color: var(--muted); font-size: 0.95rem; }
+/* done state — driving car scene */
+.done-scene { flex-direction: column; gap: 6px; }
+.car-big { max-width: 440px; width: 86vw; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.road {
+  width: 460px; max-width: 82vw; height: 5px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #cfd6e2 0 26px, transparent 26px 48px);
+  animation: road 0.5s linear infinite;
+}
+@keyframes road { to { background-position: -48px 0; } }
+.done-mark { color: var(--muted); font-size: 1rem; margin-top: 14px; font-weight: 600; }
 
 /* ---------- Admin panel ---------- */
 .admin { min-height: 100vh; }
