@@ -1,0 +1,11 @@
+# Netlify deploy config — frontend (Vite React) ko build karke host karta hai.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# SPA routing: /admin jaise routes refresh par bhi chale (index.html pe bhejo).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
