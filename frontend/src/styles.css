@@ -34,6 +34,12 @@ html, body, #root {
   box-shadow: 0 12px 40px rgba(20, 32, 46, 0.08);
 }
 
+.car-art {
+  margin: -4px auto 14px;
+  max-width: 300px;
+  filter: drop-shadow(0 8px 16px rgba(225, 29, 72, 0.18));
+}
+
 .pin-ico {
   width: 72px; height: 72px; margin: 0 auto 14px;
   display: flex; align-items: center; justify-content: center;
