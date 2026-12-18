@@ -5,14 +5,17 @@ const mongoose = require('mongoose');
 const Location = require('./models/Location');
 
 const app = express();
-app.use(cors());
-app.use(express.json());
 
 const {
   MONGO_URI = 'mongodb://127.0.0.1:27017/locshare',
   PORT = 4000,
   ADMIN_KEY = 'change-this-secret-key',
+  FRONTEND_URL, // optional: set in Render to apni Netlify site ka URL
 } = process.env;
+
+// Agar FRONTEND_URL set hai to sirf wahi site allow hogi, warna sab (dev).
+app.use(cors({ origin: FRONTEND_URL || '*' }));
+app.use(express.json());
 
 mongoose
   .connect(MONGO_URI)
